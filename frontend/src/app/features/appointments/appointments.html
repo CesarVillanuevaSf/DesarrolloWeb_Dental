@@ -1,0 +1,41 @@
+<section class="bg-brand-50 py-20"><div class="shell text-center"><span class="eyebrow">Reserva fácil</span><h1 class="font-display text-5xl text-navy-900">Solicita tu cita por WhatsApp</h1><p class="mx-auto mt-5 max-w-2xl text-slate-600">Completa los datos. Abriremos WhatsApp con el mensaje preparado para que lo revises y envíes.</p></div></section>
+<section class="py-20"><div class="shell grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+  <aside class="rounded-3xl bg-navy-900 p-8 text-white">
+    <p class="font-display text-3xl">¿Qué ocurre después?</p>
+    <ol class="mt-8 space-y-7">
+      <li class="flex items-center gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full font-bold transition-colors" [class]="detailsComplete ? 'bg-emerald-500' : 'bg-brand-500'">{{ detailsComplete ? '✓' : '1' }}</span><span>Completas datos válidos</span></li>
+      <li class="flex items-center gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full font-bold transition-colors" [class]="whatsappOpened() ? 'bg-emerald-500' : 'bg-brand-500'">{{ whatsappOpened() ? '✓' : '2' }}</span><span>WhatsApp abre el mensaje</span></li>
+      <li class="flex items-center gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 font-bold text-slate-300">3</span><span>La clínica confirma disponibilidad</span></li>
+    </ol>
+    <p class="mt-10 rounded-2xl bg-white/10 p-5 text-sm leading-6 text-slate-300">Los pasos 1 y 2 se actualizan automáticamente. La confirmación final depende de la respuesta de la clínica en WhatsApp.</p>
+  </aside>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="grid gap-6 rounded-3xl border border-slate-100 p-7 shadow-xl shadow-slate-200/50 sm:grid-cols-2 sm:p-10" novalidate>
+    <label class="font-semibold text-navy-800">Nombre completo
+      <input formControlName="name" class="field" placeholder="Ej. César Villanueva" autocomplete="name" maxlength="80">
+      @if (form.controls.name.touched && form.controls.name.hasError('required')) {<small class="mt-1 block text-red-600">El nombre es obligatorio.</small>}
+      @if (form.controls.name.touched && form.controls.name.hasError('fullName')) {<small class="mt-1 block text-red-600">Escribe nombre y apellido usando solamente letras.</small>}
+      @if (form.controls.name.touched && form.controls.name.hasError('repeatedName')) {<small class="mt-1 block text-red-600">No repitas palabras dentro del nombre.</small>}
+    </label>
+    <label class="font-semibold text-navy-800">Teléfono
+      <input formControlName="phone" class="field" placeholder="970 397 656" autocomplete="tel" inputmode="tel" maxlength="15">
+      @if (form.controls.phone.touched && form.controls.phone.hasError('required')) {<small class="mt-1 block text-red-600">El teléfono es obligatorio.</small>}
+      @if (form.controls.phone.touched && form.controls.phone.hasError('mobile')) {<small class="mt-1 block text-red-600">Ingresa un celular peruano de 9 dígitos que empiece con 9.</small>}
+    </label>
+    <label class="font-semibold text-navy-800">Servicio
+      <select formControlName="service" class="field"><option value="">Selecciona un servicio</option>@for (service of services; track service.name) {<option [value]="service.name">{{ service.name }}</option>}</select>
+      @if (form.controls.service.touched && form.controls.service.invalid) {<small class="mt-1 block text-red-600">Selecciona un servicio.</small>}
+    </label>
+    <label class="font-semibold text-navy-800">Fecha preferida
+      <input type="date" formControlName="date" [min]="minDate" [max]="maxDate" class="field">
+      @if (form.controls.date.touched && form.controls.date.hasError('required')) {<small class="mt-1 block text-red-600">Selecciona una fecha.</small>}
+      @if (form.controls.date.touched && form.controls.date.hasError('appointmentDate')) {<small class="mt-1 block text-red-600">La fecha debe estar dentro de los próximos 90 días.</small>}
+    </label>
+    <label class="font-semibold text-navy-800 sm:col-span-2">Comentario opcional
+      <textarea formControlName="message" rows="4" class="field" maxlength="300" placeholder="Cuéntanos brevemente qué necesitas"></textarea>
+      <span class="mt-1 flex justify-between text-xs text-slate-400"><span>@if (form.controls.message.touched && form.controls.message.hasError('repetitiveText')) {<span class="text-red-600">Evita caracteres o palabras repetidas innecesariamente.</span>}</span><span>{{ form.controls.message.value.length }}/300</span></span>
+    </label>
+    @if (duplicateRequest()) {<div class="rounded-xl bg-amber-50 p-4 text-sm font-semibold text-amber-800 sm:col-span-2">Ya se preparó una solicitud con este teléfono, servicio y fecha durante las últimas 24 horas. Cambia algún dato si deseas una cita diferente.</div>}
+    <button type="submit" class="button-primary sm:col-span-2" [class.opacity-60]="form.invalid">Continuar en WhatsApp</button>
+  </form>
+</div></section>

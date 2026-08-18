@@ -1,0 +1,6 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { SERVICES } from '../../core/data/site.data';
+
+@Component({ selector: 'app-services', imports: [RouterLink], template: `<section class="bg-navy-900 py-20 text-center text-white"><div class="shell"><span class="eyebrow !bg-white/10 !text-brand-100">Tratamientos</span><h1 class="font-display text-5xl">Servicios para cuidar tu sonrisa</h1><p class="mx-auto mt-5 max-w-2xl text-slate-300">Cada tratamiento empieza con una evaluación profesional y una explicación sencilla de tus alternativas.</p></div></section><section class="py-24"><div class="shell grid gap-6 sm:grid-cols-2 lg:grid-cols-3">@for (service of services; track service.name) {<article class="group rounded-3xl border border-slate-100 p-8 hover:border-brand-500/30 hover:shadow-xl"><span class="grid size-14 place-items-center rounded-2xl bg-brand-100 text-2xl text-brand-600">{{ service.icon }}</span><h2 class="mt-6 text-xl font-bold text-navy-900">{{ service.name }}</h2><p class="mt-3 min-h-20 leading-7 text-slate-500">{{ service.description }}</p><a routerLink="/citas" [queryParams]="{servicio: service.name}" class="mt-6 inline-flex font-bold text-brand-600">Consultar tratamiento →</a></article>}</div></section>` })
+export class Services { readonly services = SERVICES; }

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #effbff;
+  --color-brand-100: #dff6ff;
+  --color-brand-500: #08a9c4;
+  --color-brand-600: #078aa3;
+  --color-navy-700: #16456a;
+  --color-navy-800: #103858;
+  --color-navy-900: #0a2942;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply m-0 bg-white font-sans text-slate-700 antialiased; }
+  button, a { @apply transition-colors duration-200; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply mb-3 inline-flex rounded-full bg-brand-100 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-600; }
+  .section-title { @apply font-display text-3xl leading-tight text-navy-900 sm:text-4xl; }
+  .button-primary { @apply inline-flex items-center justify-center rounded-full bg-brand-500 px-6 py-3 font-bold text-white shadow-lg shadow-brand-500/20 hover:bg-brand-600; }
+  .button-secondary { @apply inline-flex items-center justify-center rounded-full border border-navy-800/20 bg-white px-6 py-3 font-bold text-navy-800 hover:border-brand-500 hover:text-brand-600; }
+  .field { @apply mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+}
